@@ -33,6 +33,11 @@ def main() -> None:
     path = os.path.join(OUTPUT_DIR, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(LINE)
+    # Verify the write: read the file back and confirm it is exactly LINE.
+    with open(path, "rb") as f:
+        written = f.read()
+    if written != LINE.encode("utf-8"):
+        sys.exit("entry.txt does not match the entry line after write")
     # The grader collects outputs as another user: leave the file readable.
     os.chmod(path, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
 
